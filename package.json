@@ -1,0 +1,52 @@
+{
+  "name": "tab-nuke",
+  "displayName": "Tab Nuke",
+  "description": "Saves and closes all editor tabs except GitHub Copilot Chat. Focus up.",
+  "publisher": "ReaperOAK",
+  "version": "1.0.0",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "tabs",
+    "cleanup",
+    "copilot",
+    "save",
+    "close"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "*"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "Tab Nuke",
+      "properties": {
+        "tabNuke.maxOpenTabs": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Maximum number of non-Copilot tabs to keep open. Oldest tabs are auto-closed when this limit is exceeded."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "tab-nuke.execute",
+        "title": "Tab Nuke: Save & Close All (Keep Copilot)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "tab-nuke.execute",
+        "key": "ctrl+shift+w",
+        "mac": "cmd+shift+w"
+      }
+    ]
+  }
+}
